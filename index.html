@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q6 STORE |  BY AWS ABU ZAITTON  </title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    
+    <style>
+        :root {
+            /* ألوان متطورة مع تأثير النيون */
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+            --neon-pink: #ff2a6d;
+            --neon-green: #39ff14;
+            --cyber-yellow: #FFD700;
+            
+            /* تأثير الزجاج */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+            
+            /* خلفيات متدرجة */
+            --gradient-1: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --gradient-2: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+            --gradient-3: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+            
+            /* تأثيرات الإضاءة */
+            --glow-blue: 0 0 20px rgba(0, 243, 255, 0.7);
+            --glow-purple: 0 0 20px rgba(185, 103, 255, 0.7);
+            --glow-pink: 0 0 20px rgba(255, 42, 109, 0.7);
+            
+            /* الأبعاد */
+            --radius-glass: 20px;
+            --radius-soft: 12px;
+            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Exo 2', sans-serif;
+            background: var(--gradient-1);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* تأثير الجسيمات الخلفية */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* تأثير الزجاجي العام */
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--radius-glass);
+        }
+        
+        /* Navbar زجاجي متحرك */
+        .cyber-nav {
+            position: fixed;
+            top: 20px;
+            width: 95%;
+            left: 2.5%;
+            padding: 15px 30px;
+            z-index: 1000;
+            background: rgba(15, 12, 41, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 2px;
+        }
+        
+        .logo .pulse {
+            width: 10px;
+            height: 10px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 20px;
+            border-radius: 25px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.2), rgba(185, 103, 255, 0.2));
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            position: relative;
+        }
+        
+        .nav-icon:hover {
+            background: rgba(0, 243, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--neon-pink);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        
+        /* Hero Section مع تأثيرات متقدمة */
+        .cyber-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-3);
+            opacity: 0.7;
+            z-index: -1;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1400px;
+            width: 100%;
+        }
+        
+        .hero-content {
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cyber-btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            font-family: 'Exo 2', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            box-shadow: 0 5px 25px rgba(0, 243, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0, 243, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: var(--glow-blue);
+            transform: translateY(-5px);
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .floating-products {
+            position: relative;
+            height: 500px;
+            width: 100%;
+        }
+        
+        .float-card {
+            position: absolute;
+            width: 220px;
+            height: 280px;
+            border-radius: var(--radius-glass);
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        
+        .float-card:nth-child(1) {
+            top: 0;
+            left: 0;
+            animation: float 6s ease-in-out infinite;
+            border-color: rgba(0, 243, 255, 0.3);
+        }
+        
+        .float-card:nth-child(2) {
+            top: 50px;
+            right: 0;
+            animation: float 8s ease-in-out infinite 1s;
+            border-color: rgba(185, 103, 255, 0.3);
+        }
+        
+        .float-card:nth-child(3) {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 7s ease-in-out infinite 0.5s;
+            border-color: rgba(255, 42, 109, 0.3);
+        }
+        
+        .float-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* منتجات رقمية - 15 منتج */
+        .digital-products {
+            padding: 100px 5%;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-glass);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.05), rgba(185, 103, 255, 0.05));
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--neon-blue);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+        
+        .badge-hot {
+            background: linear-gradient(90deg, var(--neon-pink), #ff6b9d);
+            color: white;
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+        
+        .badge-new {
+            background: linear-gradient(90deg, var(--neon-green), #6bff8d);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+        
+        .badge-sale {
+            background: linear-gradient(90deg, var(--cyber-yellow), #ffed4e);
+            color: #000;
+            box-shadow: 0 0 15px var(--cyber-yellow);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-category {
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+            line-height: 1.4;
+        }
+        
+        .product-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stars {
+            color: var(--cyber-yellow);
+        }
+        
+        .rating-count {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .product-size {
+            color: var(--neon-purple);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-price {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .current-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+        
+        .old-price {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: line-through;
+        }
+        
+        .add-to-cart {
+            padding: 12px 25px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            color: white;
+            border: none;
+            border-radius: var(--radius-soft);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-to-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(185, 103, 255, 0.4);
+        }
+        
+        /* مميزات المتجر */
+        .features-section {
+            padding: 100px 5%;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            padding: 40px 30px;
+            border-radius: var(--radius-glass);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--neon-blue);
+            transform: translateY(-10px);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .feature-desc {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+        
+        /* طرق الدفع */
+        .payment-section {
+            padding: 80px 5%;
+            text-align: center;
+        }
+        
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+        
+        .payment-method {
+            padding: 20px;
+            border-radius: var(--radius-soft);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+        
+        .payment-method:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--neon-green);
+        }
+        
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .cyber-footer {
+            padding: 80px 5% 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+        
+        .social-link:hover {
+            background: var(--neon-blue);
+            color: #000;
+            transform: translateY(-5px);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .footer-heading {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 15px;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+        
+        .footer-link:hover {
+            color: var(--neon-blue);
+            padding-right: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .forlife-dev {
+            color: var(--neon-green);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .forlife-dev:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes neonGlow {
+            0%, 100% { box-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue); }
+            50% { box-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-visual {
+                order: -1;
+                height: 400px;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cyber-nav {
+                padding: 15px;
+                border-radius: 30px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-blue), var(--neon-purple));
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--neon-purple), var(--neon-pink));
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Navbar -->
+    <nav class="cyber-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="pulse"></span>
+                NEXUS<span style="color: var(--neon-pink)">DIGITAL</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#products" class="nav-link">المنتجات الرقمية</a></li>
+                <li><a href="#games" class="nav-link">الألعاب</a></li>
+                <li><a href="#software" class="nav-link">البرامج</a></li>
+                <li><a href="#premium" class="nav-link">العضويات المميزة</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <div class="nav-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="badge">5</div>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="cyber-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="hero-title">عالم المنتجات الرقمية الفاخر بين يديك</h1>
+                <p class="hero-subtitle">
+                    اكتشف مجموعتنا الحصرية من الألعاب الرقمية، البرامج المتطورة، الأدوات الذكية والمحتوى الرقمي المتميز. جودة استثنائية مع دعم فني على مدار الساعة.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">15K+</div>
+                        <div class="stat-label">منتج رقمي</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">عميل راضٍ</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">دعم فني</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="cyber-btn btn-primary" id="exploreBtn">
+                        <i class="fas fa-gamepad"></i>
+                        استكشف الألعاب
+                    </button>
+                    <button class="cyber-btn btn-secondary" id="viewAllBtn">
+                        <i class="fas fa-eye"></i>
+                        عرض جميع المنتجات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
+                <div class="floating-products">
+                    <div class="float-card glass-effect">
+                        <h3 style="color: var(--neon-blue); margin-bottom: 10px;">Cyberpunk 2077</h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px;">لعبة RPG مستقبلية متطورة</p>
+                        <div style="color: var(--neon-green); font-weight: bold; font-size: 1.2rem;">249 ريال</div>
+                    </div>
+                    
+                    <div class="float-card glass-effect">
+                        <h3 style="color: var(--neon-purple); margin-bottom: 10px;">Adobe Creative Suite</h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px;">حزمة برامج إبداعية كاملة</p>
+                        <div style="color: var(--neon-green); font-weight: bold; font-size: 1.2rem;">199 ريال/شهر</div>
+                    </div>
+                    
+                    <div class="float-card glass-effect">
+                        <h3 style="color: var(--neon-pink); margin-bottom: 10px;">VIP Membership</h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 20px;">عضويتنا المميزة الحصرية</p>
+                        <div style="color: var(--neon-green); font-weight: bold; font-size: 1.2rem;">999 ريال/سنة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المنتجات الرقمية -->
+    <section id="products" class="digital-products">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">منتجاتنا <span style="color: var(--neon-green);">الرقمية</span></h2>
+            <p class="section-subtitle">أكثر من 15 منتج رقمي حصري ومتطور مع دعم وتحديثات مستمرة</p>
+        </div>
+        
+        <div class="products-grid">
+            <!-- المنتج 1 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="product-badge badge-hot">الأكثر مبيعاً</div>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="لعبة Cyberpunk" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-gamepad"></i> لعبة رقمية
+                    </div>
+                    <h3 class="product-title">Cyberpunk 2077 - النسخة الكاملة</h3>
+                    <p class="product-description">
+                        لعبة RPG مستقبلية كاملة مع جميع المحتويات القابلة للتنزيل والتحديثات. جرافيكس مذهل وقصة عميقة.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(4,892)</span>
+                        </div>
+                        <div class="product-size">75 GB</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">249 ريال</span>
+                            <span class="old-price">349 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="1">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 2 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="product-badge badge-new">جديد</div>
+                <img src="https://images.unsplash.com/photo-1611605698323-b1e99cfd37ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Adobe Suite" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-desktop"></i> برنامج محترف
+                    </div>
+                    <h3 class="product-title">Adobe Creative Cloud 2024</h3>
+                    <p class="product-description">
+                        حزمة برامج كاملة للإبداع الرقمي تشمل Photoshop، Premiere Pro، After Effects والمزيد.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-count">(12,450)</span>
+                        </div>
+                        <div class="product-size">اشتراك شهري</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">199 ريال/شهر</span>
+                        </div>
+                        <button class="add-to-cart" data-product="2">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 3 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="لعبة Call of Duty" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-gamepad"></i> لعبة رقمية
+                    </div>
+                    <h3 class="product-title">Call of Duty: Modern Warfare III</h3>
+                    <p class="product-description">
+                        أحدث إصدار من سلسلة Call of Duty الشهيرة مع وضع Warzone المجاني وتحديثات مستمرة.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(8,742)</span>
+                        </div>
+                        <div class="product-size">150 GB</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">349 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="3">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 4 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="product-badge badge-sale">خصم 30%</div>
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="VPN Service" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-shield-alt"></i> خدمة أمنية
+                    </div>
+                    <h3 class="product-title">NordVPN - اشتراك 3 سنوات</h3>
+                    <p class="product-description">
+                        خدمة VPN مميزة مع تشفير قوي، سرعات عالية، وخوادم في 60 دولة حول العالم.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(23,891)</span>
+                        </div>
+                        <div class="product-size">خدمة سحابية</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">499 ريال</span>
+                            <span class="old-price">699 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="4">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 5 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="لعبة FIFA" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-futbol"></i> لعبة رياضية
+                    </div>
+                    <h3 class="product-title">EA Sports FC 2024</h3>
+                    <p class="product-description">
+                        محاكاة كرة القدم الرائدة مع جميع الأندية واللاعبين والبطولات الحقيقية حول العالم.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(9,123)</span>
+                        </div>
+                        <div class="product-size">50 GB</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">299 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="5">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 6 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="product-badge badge-new">جديد</div>
+                <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AutoCAD" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-drafting-compass"></i> برنامج هندسي
+                    </div>
+                    <h3 class="product-title">AutoCAD 2024 - رخصة كاملة</h3>
+                    <p class="product-description">
+                        برنامج التصميم بمساعدة الحاسوب الرائد في مجال الهندسة والتصميم المعماري.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(4,567)</span>
+                        </div>
+                        <div class="product-size">رخصة سنوية</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">1,299 ريال/سنة</span>
+                        </div>
+                        <button class="add-to-cart" data-product="6">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 7 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="product-badge badge-hot">شائع</div>
+                <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Windows 11 Pro" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fab fa-windows"></i> نظام تشغيل
+                    </div>
+                    <h3 class="product-title">Windows 11 Pro - ترخيص أصلية</h3>
+                    <p class="product-description">
+                        ترخيص أصلية لنظام Windows 11 Pro مع تحديثات أمنية مستمرة ودعم Microsoft الرسمي.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-count">(15,234)</span>
+                        </div>
+                        <div class="product-size">ترخيص دائم</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">899 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="7">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 8 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spotify Premium" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-music"></i> خدمة بث
+                    </div>
+                    <h3 class="title">Spotify Premium - 12 شهر</h3>
+                    <p class="product-description">
+                        اشتراك سنوي لخدمة Spotify Premium مع إمكانية التنزيل والاستماع بدون إعلانات وبجودة عالية.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(45,678)</span>
+                        </div>
+                        <div class="product-size">اشتراك سنوي</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">239 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="8">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 9 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="product-badge badge-new">جديد</div>
+                <img src="https://images.unsplash.com/photo-1633265486064-086b219458ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PlayStation Plus" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fab fa-playstation"></i> خدمة ألعاب
+                    </div>
+                    <h3 class="product-title">PlayStation Plus Extra - 12 شهر</h3>
+                    <p class="product-description">
+                        اشتراك PlayStation Plus مع مئات الألعاب المجانية، خصومات، وميزات الألعاب عبر الإنترنت.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(32,456)</span>
+                        </div>
+                        <div class="product-size">اشتراك سنوي</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">449 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="9">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 10 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Microsoft Office" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-file-alt"></i> برنامج مكتبي
+                    </div>
+                    <h3 class="product-title">Microsoft 365 Family</h3>
+                    <p class="product-description">
+                        حزمة Microsoft Office الكاملة لـ 6 أشخاص تشمل Word، Excel، PowerPoint و 1TB تخزين سحابي.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-count">(28,901)</span>
+                        </div>
+                        <div class="product-size">اشتراك سنوي</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">349 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="10">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 11 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="product-badge badge-hot">الأكثر مبيعاً</div>
+                <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minecraft" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-cube"></i> لعبة رقمية
+                    </div>
+                    <h3 class="product-title">Minecraft - Java & Bedrock Edition</h3>
+                    <p class="product-description">
+                        نسخة كاملة من لعبة Minecraft الشهيرة مع كلا النسختين Java و Bedrock مع جميع الميزات.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-count">(67,890)</span>
+                        </div>
+                        <div class="product-size">500 MB</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">199 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="11">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 12 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Final Cut Pro" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-video"></i> برنامج محترف
+                    </div>
+                    <h3 class="product-title">Final Cut Pro X - ترخيص دائم</h3>
+                    <p class="product-description">
+                        برنامج تحرير الفيديو الاحترافي من Apple مع أدوات متقدمة وتأثيرات احترافية للماك.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(8,432)</span>
+                        </div>
+                        <div class="product-size">3.5 GB</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">1,299 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="12">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 13 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="product-badge badge-sale">خصم 25%</div>
+                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Xbox Game Pass" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fab fa-xbox"></i> خدمة ألعاب
+                    </div>
+                    <h3 class="product-title">Xbox Game Pass Ultimate</h3>
+                    <p class="product-description">
+                        اشتراك يشمل مئات الألعاب على Xbox و PC مع EA Play ودعم الألعاب السحابية.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(41,234)</span>
+                        </div>
+                        <div class="product-size">اشتراك شهري</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">49 ريال/شهر</span>
+                            <span class="old-price">65 ريال/شهر</span>
+                        </div>
+                        <button class="add-to-cart" data-product="13">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 14 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="product-badge badge-new">جديد</div>
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="WordPress Theme" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fab fa-wordpress"></i> قالب موقع
+                    </div>
+                    <h3 class="product-title">Nexus Pro - قالب WordPress متطور</h3>
+                    <p class="product-description">
+                        قالب WordPress متطور مع تصميم عصري، صفحات جاهزة، وتوافق مع WooCommerce.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-count">(3,456)</span>
+                        </div>
+                        <div class="product-size">50 MB</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">89 ريال</span>
+                        </div>
+                        <button class="add-to-cart" data-product="14">
+                            <i class="fas fa-cart-plus"></i>
+                            أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- المنتج 15 -->
+            <div class="product-card" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AI Tool" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">
+                        <i class="fas fa-robot"></i> أداة ذكاء اصطناعي
+                    </div>
+                    <h3 class="product-title">Nexus AI Suite - حزمة أدوات الذكاء الاصطناعي</h3>
+                    <p class="product-description">
+                        مجموعة متكاملة من أدوات الذكاء الاصطناعي لتوليد النصوص، الصور، البرمجة، وتحليل البيانات.
+                    </p>
+                    <div class="product-meta">
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-count">(1,234)</span>
+                        </div>
+                        <div class="product-size">سحابي</div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current-price">149 ريال/شهر</span>
+                        </div>
+                        <button class="add-to-cart" data-product="15">
+                            <i class="fas fa-cart-plus"></i>
+                            اشترك الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مميزات المتجر -->
+    <section class="features-section">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">مميزات <span style="color: var(--neon-purple);">متجرنا</span></h2>
+            <p class="section-subtitle">نقدم لك تجربة تسوق رقمية استثنائية لا مثيل لها</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">توصيل فوري</h3>
+                <p class="feature-desc">
+                    جميع المنتجات الرقمية تتوفر فوراً بعد الشراء. ربط مباشر وحسابات فورية.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">دفع آمن 100%</h3>
+                <p class="feature-desc">
+                    تشفير عسكري لجميع المعاملات مع ضمان استرداد الأموال خلال 30 يوماً.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">دعم فني 24/7</h3>
+                <p class="feature-desc">
+                    فريق دعم فني متاح على مدار الساعة عبر الدردشة الحية، البريد والإتصال المباشر.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3 class="feature-title">تحديثات مجانية</h3>
+                <p class="feature-desc">
+                    جميع المنتجات تحصل على تحديثات مجانية طوال مدة الترخيص أو الاشتراك.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="500">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 class="feature-title">منتجات عالمية</h3>
+                <p class="feature-desc">
+                    منتجاتنا تعمل في جميع دول العالم بدون قيود جغرافية أو حظر إقليمي.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="600">
+                <div class="feature-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3 class="feature-title">عضويات VIP</h3>
+                <p class="feature-desc">
+                    خصومات حصرية ودعم متميز لأعضاء VIP مع مزايا إضافية وتوصيل أسرع.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- طرق الدفع -->
+    <section class="payment-section">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">طرق الدفع <span style="color: var(--neon-green);">المتاحة</span></h2>
+            <p class="section-subtitle">نحن نقدم جميع طرق الدفع العالمية والمحلية</p>
+        </div>
+        
+        <div class="payment-grid">
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="100">
+                <div class="payment-icon" style="color: var(--neon-blue);">
+                    <i class="fab fa-cc-visa"></i>
+                </div>
+                <div>Visa</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="150">
+                <div class="payment-icon" style="color: var(--neon-purple);">
+                    <i class="fab fa-cc-mastercard"></i>
+                </div>
+                <div>MasterCard</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="200">
+                <div class="payment-icon" style="color: var(--neon-blue);">
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+                <div>PayPal</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="250">
+                <div class="payment-icon" style="color: var(--neon-pink);">
+                    <i class="fab fa-apple-pay"></i>
+                </div>
+                <div>Apple Pay</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="300">
+                <div class="payment-icon" style="color: var(--neon-green);">
+                    <i class="fab fa-google-pay"></i>
+                </div>
+                <div>Google Pay</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="350">
+                <div class="payment-icon" style="color: var(--cyber-yellow);">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div>تحويل بنكي</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="400">
+                <div class="payment-icon" style="color: var(--neon-blue);">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div>STC Pay</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="450">
+                <div class="payment-icon" style="color: var(--neon-purple);">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div>الدفع عند الاستلام</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="500">
+                <div class="payment-icon" style="color: var(--neon-pink);">
+                    <i class="fab fa-bitcoin"></i>
+                </div>
+                <div>Bitcoin</div>
+            </div>
+            
+            <div class="payment-method" data-aos="zoom-in" data-aos-delay="550">
+                <div class="payment-icon" style="color: var(--neon-green);">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div>الدفع بال二维码</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="cyber-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">NEXUS<span style="color: var(--neon-pink);">DIGITAL</span></div>
+                <p class="footer-desc">
+                    منصة التسوق الرقمي الرائدة في العالم العربي. نقدم منتجات رقمية حصرية بجودة استثنائية ودعم فني متميز على مدار الساعة.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3 class="footer-heading">الأقسام</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">الألعاب الرقمية</a></li>
+                    <li><a href="#" class="footer-link">البرامج والتطبيقات</a></li>
+                    <li><a href="#" class="footer-link">الخدمات السحابية</a></li>
+                    <li><a href="#" class="footer-link">العضويات المميزة</a></li>
+                    <li><a href="#" class="footer-link">أدوات الذكاء الاصطناعي</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3 class="footer-heading">روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">سياسة الاسترجاع</a></li>
+                    <li><a href="#" class="footer-link">الشروط والأحكام</a></li>
+                    <li><a href="#" class="footer-link">الأسئلة الشائعة</a></li>
+                    <li><a href="#" class="footer-link">تواصل معنا</a></li>
+                    <li><a href="#" class="footer-link">المساعدة والدعم</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3 class="footer-heading">معلومات الاتصال</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link"><i class="fas fa-envelope" style="color: var(--neon-blue); margin-left: 5px;"></i> support@nexus-digital.com</a></li>
+                    <li><a href="#" class="footer-link"><i class="fas fa-phone" style="color: var(--neon-blue); margin-left: 5px;"></i> +966 50 123 4567</a></li>
+                    <li><a href="#" class="footer-link"><i class="fas fa-clock" style="color: var(--neon-blue); margin-left: 5px;"></i> 24/7 الدعم الفني</a></li>
+                    <li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt" style="color: var(--neon-blue); margin-left: 5px;"></i> الرياض، المملكة العربية السعودية</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>
+                © 2024 جميع الحقوق محفوظة | تم التطوير والتأسيس بواسطة 
+                <a href="https://forlife-dev.com" class="forlife-dev" target="_blank">ForLife Development 600</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">
+                نظام متجر رقمي متكامل مع 15+ منتج رقمي حصري | جميع حقوق التصميم والبرمجة محفوظة
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: false,
+            mirror: true,
+            offset: 100
+        });
+        
+        // Initialize Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: ["#00f3ff", "#b967ff", "#ff2a6d"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00f3ff",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+        
+        // Cart System
+        let cartCount = 5;
+        let cartItems = [];
+        
+        // Add to Cart Functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product');
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                const productPrice = productCard.querySelector('.current-price').textContent;
+                const productBadge = productCard.querySelector('.product-badge');
+                
+                // Update cart count
+                cartCount++;
+                document.querySelector('.badge').textContent = cartCount;
+                
+                // Add to cart array
+                cartItems.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice
+                });
+                
+                // Visual feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> تم الإضافة';
+                this.style.background = 'linear-gradient(90deg, var(--neon-green), #39ff14)';
+                this.style.color = '#000';
+                
+                // If product has badge, animate it
+                if (productBadge) {
+                    productBadge.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        productBadge.style.transform = 'scale(1)';
+                    }, 300);
+                }
+                
+                // Animate the badge
+                const cartBadge = document.querySelector('.badge');
+                cartBadge.style.transform = 'scale(1.5)';
+                setTimeout(() => {
+                    cartBadge.style.transform = 'scale(1)';
+                }, 300);
+                
+                // Show notification
+                showNotification(`تم إضافة "${productName}" إلى سلة التسوق`);
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                    this.style.color = '';
+                }, 2000);
+            });
+        });
+        
+        // Show Notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle" style="color: var(--neon-green); margin-left: 10px;"></i>
+                ${message}
+            `;
+            
+            // Style the notification
+            notification.style.position = 'fixed';
+            notification.style.top = '100px';
+            notification.style.right = '20px';
+            notification.style.background = 'rgba(0, 0, 0, 0.8)';
+            notification.style.color = 'white';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '10px';
+            notification.style.border = '1px solid var(--neon-green)';
+            notification.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+            notification.style.zIndex = '9999';
+            notification.style.backdropFilter = 'blur(10px)';
+            notification.style.transform = 'translateX(100px)';
+            notification.style.opacity = '0';
+            notification.style.transition = 'all 0.5s ease';
+            
+            // Add to DOM
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.cyber-nav');
+            if (window.scrollY > 50) {
+                navbar.style.top = '10px';
+                navbar.style.width = '90%';
+                navbar.style.left = '5%';
+                navbar.style.background = 'rgba(15, 12, 41, 0.95)';
+                navbar.style.boxShadow = '0 15px 50px rgba(0, 0, 0, 0.6)';
+            } else {
+                navbar.style.top = '20px';
+                navbar.style.width = '95%';
+                navbar.style.left = '2.5%';
+                navbar.style.background = 'rgba(15, 12, 41, 0.85)';
+                navbar.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            }
+        });
+        
+        // Button click handlers
+        document.getElementById('exploreBtn').addEventListener('click', function() {
+            document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('viewAllBtn').addEventListener('click', function() {
+            showNotification('جاري تحميل جميع المنتجات...');
+            // Simulate loading
+            setTimeout(() => {
+                showNotification('تم تحميل 15 منتج رقمي متاح للشراء');
+            }, 1000);
+        });
+        
+        // Search functionality
+        document.querySelector('.fa-search').addEventListener('click', function() {
+            const searchTerm = prompt('أدخل كلمة البحث عن المنتجات:');
+            if (searchTerm) {
+                showNotification(`جاري البحث عن: "${searchTerm}"`);
+            }
+        });
+        
+        // User icon click
+        document.querySelector('.fa-user').addEventListener('click', function() {
+            showNotification('جاري تحميل صفحة حسابك...');
+        });
+        
+        // Cart icon click
+        document.querySelector('.fa-shopping-cart').addEventListener('click', function() {
+            if (cartItems.length === 0) {
+                showNotification('سلة التسوق فارغة');
+            } else {
+                showNotification(`سلة التسوق تحتوي على ${cartCount} منتج`);
+            }
+        });
+        
+        // Gamepad icon click
+        document.querySelector('.fa-gamepad').addEventListener('click', function() {
+            showNotification('قسم الألعاب الرقمية متاح الآن!');
+        });
+        
+        // Nav links active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Get target section
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Product cards hover effect enhancement
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+                this.style.boxShadow = '0 25px 60px rgba(0, 0, 0, 0.6)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '';
+            });
+        });
+        
+        // Initialize floating cards animation
+        document.querySelectorAll('.float-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.5}s`;
+        });
+        
+        // Add floating effect to feature cards on scroll
+        window.addEventListener('scroll', function() {
+            const features = document.querySelectorAll('.feature-card');
+            features.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    card.style.transform = `translateY(${Math.sin(Date.now() / 1000 + index) * 5}px)`;
+                }
+            });
+        });
+        
+        // Add ripple effect to buttons
+        document.querySelectorAll('.cyber-btn, .add-to-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 1000);
+            });
+        });
+        
+        // Add CSS for ripple effect
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+        
+        // Currency converter (optional feature)
+        function convertCurrency(amount, from, to) {
+            const rates = {
+                'ريال': 1,
+                'دولار': 3.75,
+                'يورو': 4.10,
+                'دينار': 5.30
+            };
+            
+            if (rates[from] && rates[to]) {
+                return (amount / rates[from] * rates[to]).toFixed(2);
+            }
+            return amount;
+        }
+        
+        // Auto update copyright year
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.copyright');
+            if (yearSpan) {
+                const currentYear = new Date().getFullYear();
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2024', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>
